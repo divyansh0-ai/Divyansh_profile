@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Divyansh Choubey · builds games and AI tools</title>
-<meta name="claude:search" content="An illustrated personal portfolio for a computer science student who builds games and AI tools. It opens on an animated painted dusk coastline with a lighthouse beam sweeping the sea, drifting clouds, fireflies that follow the cursor Projects appear as storyboard scenes with handwritten notes, hackathons as a lantern path that draws itself as you scroll, then a letter-style about section and a night-sky contact section with a phone number and profile links. It reads like a creative developer portfolio or personal homepage.">
+<meta name="claude:search" content="An illustrated personal portfolio for a computer science student who builds AI tools and games for people tech usually skips. It opens on an animated dusk sky over hills and a small village with lit windows, a glowing voice waveform that grows louder near the cursor, and greetings in several languages that drift like stars and link up near the pointer. Projects appear as storyboard scenes with handwritten notes, hackathons as a trail of lights that draws itself as you scroll, then a letter-style about section and a night-sky contact section with a phone number and profile links. It reads like a creative developer portfolio or personal homepage.">
 <meta name="description" content="Divyansh Choubey builds AI tools and games: Suara for Indonesia’s regional languages, AshaVaani for ASHA health workers, RADAR, Lightkeeper and more. B.Tech CSE (AI & ML) student in Bengaluru.">
 <meta property="og:title" content="Divyansh Choubey">
 <meta property="og:description" content="I build AI tools and games, and I ship them at hackathons.">
 <meta property="og:image" content="img/lightkeeper.jpg">
 <meta name="theme-color" content="#1b1a45">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1a45'/%3E%3Cpath d='M28 20h8l3 30H25z' fill='%23f6efe2'/%3E%3Crect x='26' y='14' width='12' height='8' rx='2' fill='%23ffd27a'/%3E%3Cpath d='M38 17 60 8v18z' fill='%23ffd27a' opacity='.6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1a45'/%3E%3Cpath d='M14 16h36a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H30l-10 8v-8h-6a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z' fill='%23f6efe2'/%3E%3Cpath d='M22 26v6M29 22v14M36 25v8M43 27v4' stroke='%23d9788a' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..800,100&display=swap" rel="stylesheet">
@@ -80,16 +80,10 @@ img{display:block;max-width:100%;height:auto}
 /* scene animations */
 .cloud{animation:drift linear infinite}
 @keyframes drift{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
-.beam{transform-origin:1356px 418px;animation:sweep 7s ease-in-out infinite}
-@keyframes sweep{0%{transform:rotate(-8deg) scaleX(1);opacity:.85}45%{transform:rotate(16deg) scaleX(.12);opacity:.15}50%{transform:rotate(16deg) scaleX(.12);opacity:0}55%{transform:rotate(-30deg) scaleX(.12);opacity:.15}100%{transform:rotate(-8deg) scaleX(1);opacity:.85}}
-.lampglow{animation:glow 7s ease-in-out infinite}
-@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
-.glint{animation:glint 3.4s ease-in-out infinite}
-@keyframes glint{0%,100%{opacity:.1}50%{opacity:.9}}
+.win{animation:flick 6s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:1}50%{opacity:.35}53%{opacity:1}}
 .star{animation:tw 4s ease-in-out infinite}
 @keyframes tw{50%{opacity:.25}}
-.boat{animation:rock 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
-@keyframes rock{50%{transform:rotate(3deg) translateY(2px)}}
 .wave-edge{position:absolute;left:0;right:0;bottom:-1px;height:90px;width:100%;z-index:1}
 
 /* ---------- section heads ---------- */
@@ -242,7 +236,7 @@ section.band{padding:clamp(70px,10vw,130px) 0}
 @keyframes ring{from{transform:scale(.35);opacity:1}to{transform:scale(1.5);opacity:0}}
 .contact .signal .core{position:absolute;inset:34%;border-radius:50%;background:var(--lamp);box-shadow:0 0 40px 14px rgba(255,200,110,.55)}
 .contact h2{font-size:clamp(46px,7.4vw,96px);letter-spacing:-.035em}
-.contact h2 em{color:var(--peach);font-weight:500}
+.contact h2 em{color:var(--peach);font-weight:500;display:inline-block}
 .contact p.sub{max-width:34em;margin:18px auto 0;color:#ddd1e8;font-size:18.5px}
 .phone{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;margin:34px auto 0;padding:14px 16px 14px 26px;border-radius:999px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.2)}
 .phone a{font-family:var(--display);font-size:clamp(26px,3.6vw,40px);font-weight:600;text-decoration:none;letter-spacing:.01em;color:#fff;min-height:44px;display:inline-flex;align-items:center;gap:12px}
@@ -272,7 +266,7 @@ footer .hand{font-size:22px;color:var(--lamp)}
 <header class="top" id="top-nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Divyansh Choubey, back to top">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 10h6l2.4 18H10.6z" fill="#f6efe2"/><path d="M11.5 16h9M11 22h10" stroke="#d9788a" stroke-width="2.4"/><rect x="12" y="5" width="8" height="6" rx="1.5" fill="#ffd27a"/><path d="M20 7 31 2v11z" fill="#ffd27a" opacity=".55"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H14l-6 5v-5H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="#f6efe2"/><path d="M10 13v4M14 10.5v9M18 12v6M22 14v2" stroke="#d9788a" stroke-width="2.4" stroke-linecap="round"/></svg>
       Divyansh
     </a>
     <nav aria-label="Main">
@@ -292,65 +286,49 @@ footer .hand{font-size:22px;color:var(--lamp)}
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#16153d"/><stop offset=".32" stop-color="#3b2f6e"/><stop offset=".55" stop-color="#8a4a7e"/><stop offset=".7" stop-color="#e07f86"/><stop offset=".8" stop-color="#ffb38a"/>
       </linearGradient>
-      <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a86"/><stop offset=".25" stop-color="#3a3474"/><stop offset="1" stop-color="#17163a"/></linearGradient>
       <radialGradient id="sunG"><stop offset="0" stop-color="#fff4cf"/><stop offset=".55" stop-color="#ffd59a"/><stop offset="1" stop-color="#ffb38a" stop-opacity="0"/></radialGradient>
-      <linearGradient id="beamG" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff2c4" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe2a0" stop-opacity=".32"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></linearGradient>
-      <radialGradient id="lampG"><stop offset="0" stop-color="#fff7d9"/><stop offset=".3" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb46a" stop-opacity="0"/></radialGradient>
       <linearGradient id="cloudG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2bd"/><stop offset=".6" stop-color="#e5909c"/><stop offset="1" stop-color="#9a5d8c"/></linearGradient>
       <linearGradient id="scrim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16153d" stop-opacity=".62"/><stop offset=".33" stop-color="#16153d" stop-opacity=".22"/><stop offset=".5" stop-color="#16153d" stop-opacity="0"/></linearGradient>
       <linearGradient id="cloudG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b892c4"/><stop offset="1" stop-color="#5c477f"/></linearGradient>
+      <linearGradient id="waveG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd27a" stop-opacity="0"/><stop offset=".25" stop-color="#ffd27a"/><stop offset=".75" stop-color="#ff9a8a"/><stop offset="1" stop-color="#ff9a8a" stop-opacity="0"/></linearGradient>
     </defs>
     <rect width="1600" height="900" fill="url(#sky)"/>
     <g id="stars"></g>
-    <!-- sun -->
-    <g class="layer" data-depth="6"><circle cx="760" cy="640" r="190" fill="url(#sunG)" opacity=".8"/><circle cx="760" cy="640" r="86" fill="#fff0c8"/></g>
-    <!-- far clouds -->
+    <g class="layer" data-depth="6"><circle cx="1120" cy="610" r="210" fill="url(#sunG)" opacity=".85"/><circle cx="1120" cy="610" r="92" fill="#fff0c8"/></g>
     <g class="layer" data-depth="10">
       <g class="cloud" style="animation-duration:90s"><path d="M80 300c10-40 70-50 100-26 18-40 90-44 112 0 40-14 80 6 80 40H60c-8-6 4-14 20-14z" fill="url(#cloudG2)" opacity=".7"/></g>
       <g class="cloud" style="animation-duration:120s;animation-direction:reverse"><path d="M1040 210c14-44 86-54 116-22 24-36 104-32 118 14 44-6 80 22 70 50H1010c-10-14 6-40 30-42z" fill="url(#cloudG2)" opacity=".55"/></g>
     </g>
-    <!-- near clouds -->
     <g class="layer" data-depth="18">
       <g class="cloud" style="animation-duration:70s"><path transform="translate(-40 70) scale(.9)" d="M120 520c-6-46 54-74 96-52 22-58 120-66 150-10 30-30 104-26 120 22 50-10 92 18 90 60H110c-24-2-14-20 10-20z" fill="url(#cloudG)"/></g>
-      <g class="cloud" style="animation-duration:95s;animation-direction:reverse"><path d="M980 470c-4-40 46-64 84-46 18-50 108-56 134-10 30-24 92-16 104 24 44-6 76 20 70 52H970c-20-2-12-20 10-20z" fill="url(#cloudG)" opacity=".92"/></g>
+      <g class="cloud" style="animation-duration:95s;animation-direction:reverse"><path d="M1180 450c-6-40 50-64 88-46 22-50 110-54 136-8 30-24 94-18 106 22 44-6 82 18 78 52H1170c-20-2-12-20 10-20z" fill="url(#cloudG)" opacity=".92"/></g>
     </g>
-    <!-- sea -->
-    <rect y="640" width="1600" height="260" fill="url(#seaG)"/>
-    <g opacity=".85">
-      <rect x="700" y="648" width="120" height="5" rx="3" fill="#ffe2b0" class="glint"/>
-      <rect x="716" y="668" width="90" height="4" rx="2" fill="#ffd9a8" class="glint" style="animation-delay:-1s"/>
-      <rect x="690" y="690" width="140" height="4" rx="2" fill="#ffcfa0" class="glint" style="animation-delay:-2s"/>
-      <rect x="724" y="716" width="70" height="4" rx="2" fill="#f7b997" class="glint" style="animation-delay:-.5s"/>
-      <rect x="704" y="744" width="110" height="4" rx="2" fill="#e9a39a" class="glint" style="animation-delay:-1.6s"/>
-      <rect x="300" y="700" width="60" height="3" rx="2" fill="#a98fd0" class="glint" style="animation-delay:-2.4s"/>
-      <rect x="1080" y="720" width="80" height="3" rx="2" fill="#a98fd0" class="glint" style="animation-delay:-1.2s"/>
-      <rect x="480" y="780" width="90" height="3" rx="2" fill="#8a76c2" class="glint" style="animation-delay:-.8s"/>
+    <!-- voice ribbon: drawn by script, speaks louder near the cursor -->
+    <g class="layer" data-depth="12" fill="none" stroke="url(#waveG)" stroke-linecap="round">
+      <path class="voice-line" d="M0 560H1600" stroke-width="3" opacity=".85"/>
+      <path class="voice-line" d="M0 560H1600" stroke-width="2" opacity=".5"/>
+      <path class="voice-line" d="M0 560H1600" stroke-width="1.5" opacity=".35"/>
     </g>
-    <!-- little boat -->
-    <g class="layer" data-depth="14"><g class="boat"><path d="M482 672h46l-8 10h-30z" fill="#1b1838"/><path d="M503 640v31M504 642l18 26h-18z" stroke="#1b1838" stroke-width="2.5" fill="#f6e6d6"/></g></g>
-    <!-- far headland -->
-    <g class="layer" data-depth="8"><path d="M0 640c80-30 180-44 260-30 70 12 120 6 170 30z" fill="#2d2858"/></g>
-    <!-- lighthouse cliff -->
-    <g class="layer" data-depth="22"><g transform="translate(140 0)">
-      <polygon class="beam" points="1356,418 120,300 120,540" fill="url(#beamG)"/>
-      <path d="M1040 900C1080 790 1140 700 1230 662C1280 640 1320 630 1400 628C1470 626 1540 636 1640 664V900Z" fill="#1d1a40"/>
-      <path d="M1160 700C1200 670 1250 646 1310 636" stroke="#3a3470" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <!-- tower -->
-      <path d="M1332 520h48l12 70h-72z" fill="#f2e6d8"/>
-      <path d="M1328 545h56l3 18h-62zM1322 578h68l2 12h-72z" fill="#c45a63"/>
-      <rect x="1338" y="434" width="36" height="12" fill="#2b2650"/>
-      <path d="M1330 446h52l-2 74h-48z" fill="#f2e6d8"/>
-      <path d="M1331 470h50l-1 18h-48z" fill="#c45a63"/>
-      <rect x="1340" y="400" width="32" height="34" rx="3" fill="#ffe7a6"/>
-      <path d="M1336 400l20-22 20 22z" fill="#2b2650"/>
-      <circle class="lampglow" cx="1356" cy="418" r="70" fill="url(#lampG)"/>
-      <path d="M1334 620h44v10h-44z" fill="#2b2650"/>
-      <rect x="1348" y="596" width="14" height="24" rx="3" fill="#ffcf7d" opacity=".9"/>
-    </g></g>
+    <g class="layer" data-depth="8"><path d="M0 640C200 590 400 600 600 630C800 660 1000 600 1200 610C1400 620 1500 600 1600 615V900H0Z" fill="#5a3f7c"/></g>
+    <g class="layer" data-depth="14">
+      <rect x="230" y="649.83875125" width="30" height="70" fill="#3a2f63"/><path d="M226 650.83875125L245.0 633.83875125L264 650.83875125Z" fill="#2a2252"/><rect class="win" style="animation-delay:-2.9s" x="237" y="658.83875125" width="8" height="9" rx="1" fill="#ffd27a"/>
+      <rect x="276" y="654.0733700000001" width="30" height="66" fill="#3a2f63"/><path d="M272 655.0733700000001L291.0 638.0733700000001L310 655.0733700000001Z" fill="#2a2252"/><rect class="win" style="animation-delay:-5.5s" x="283" y="663.0733700000001" width="8" height="9" rx="1" fill="#ffd27a"/>
+      <rect x="330" y="655.6040712500001" width="30" height="66" fill="#362c5d"/><path d="M326 656.6040712500001L345.0 639.6040712500001L364 656.6040712500001Z" fill="#2a2252"/><rect class="win" style="animation-delay:-1.7s" x="337" y="664.6040712500001" width="8" height="9" rx="1" fill="#ffd27a"/>
+      <rect x="862" y="667.8531350000001" width="30" height="66" fill="#40356b"/><path d="M858 668.8531350000001L877.0 651.8531350000001L896 668.8531350000001Z" fill="#2a2252"/><rect class="win" style="animation-delay:-5.6s" x="869" y="676.8531350000001" width="8" height="9" rx="1" fill="#ffd27a"/>
+      <rect x="906" y="660.0263049999999" width="38" height="70" fill="#40356b"/><path d="M902 661.0263049999999L925.0 644.0263049999999L948 661.0263049999999Z" fill="#2a2252"/><rect class="win" style="animation-delay:-1.9s" x="912" y="669.0263049999999" width="8" height="9" rx="1" fill="#ffd27a"/><rect class="win" style="animation-delay:-4.4s" x="930" y="669.0263049999999" width="8" height="9" rx="1" fill="#ffd27a"/>
+      <rect x="958" y="659.299985" width="34" height="66" fill="#362c5d"/><path d="M954 660.299985L975.0 643.299985L996 660.299985Z" fill="#2a2252"/><rect class="win" style="animation-delay:-2.3s" x="964" y="668.299985" width="8" height="9" rx="1" fill="#ffd27a"/><rect class="win" style="animation-delay:-1.5s" x="978" y="668.299985" width="8" height="9" rx="1" fill="#ffd27a"/>
+      <rect x="1010" y="654.2614400000002" width="34" height="66" fill="#362c5d"/><path d="M1006 655.2614400000002L1027.0 638.2614400000002L1048 655.2614400000002Z" fill="#2a2252"/><rect class="win" style="animation-delay:-1.8s" x="1030" y="663.2614400000002" width="8" height="9" rx="1" fill="#ffd27a"/>
+      <rect x="1172" y="639.411445" width="38" height="70" fill="#362c5d"/><path d="M1168 640.411445L1191.0 623.411445L1214 640.411445Z" fill="#2a2252"/><rect class="win" style="animation-delay:-2.5s" x="1178" y="648.411445" width="8" height="9" rx="1" fill="#ffd27a"/><rect class="win" style="animation-delay:-2.7s" x="1196" y="648.411445" width="8" height="9" rx="1" fill="#ffd27a"/>
+      <rect x="1222" y="638.67052" width="30" height="70" fill="#40356b"/><path d="M1218 639.67052L1237.0 622.67052L1256 639.67052Z" fill="#2a2252"/>
+      <rect x="1290" y="644.4491919999999" width="30" height="66" fill="#3a2f63"/><path d="M1286 645.4491919999999L1305.0 628.4491919999999L1324 645.4491919999999Z" fill="#2a2252"/><rect class="win" style="animation-delay:-6.0s" x="1297" y="653.4491919999999" width="8" height="9" rx="1" fill="#ffd27a"/>
+      <rect x="1344" y="635.965656" width="38" height="76" fill="#362c5d"/><path d="M1340 636.965656L1363.0 619.965656L1386 636.965656Z" fill="#2a2252"/><rect class="win" style="animation-delay:-2.1s" x="1350" y="644.965656" width="8" height="9" rx="1" fill="#ffd27a"/>
+      <rect x="1398" y="645.720296875" width="30" height="66" fill="#40356b"/><path d="M1394 646.720296875L1413.0 629.720296875L1432 646.720296875Z" fill="#2a2252"/>
+      <path d="M0 700C220 660 420 690 640 700C860 710 1060 660 1280 670C1440 678 1540 660 1600 665V900H0Z" fill="#2f285e"/>
+    </g>
     <rect width="1600" height="900" fill="url(#scrim)"/>
-    <!-- foreground grass bank left -->
-    <g class="layer" data-depth="30"><path d="M0 900V760c90-40 200-36 300-10 70 18 120 60 160 150z" fill="#141233"/>
-      <path d="M40 770l6-30 4 30M90 762l8-36 2 36M150 758l5-26 5 26M220 766l7-30 3 32" stroke="#141233" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+    <g class="layer" data-depth="22"><path d="M0 780C200 740 420 770 620 790C820 810 1060 760 1300 770C1460 776 1560 760 1600 765V900H0Z" fill="#1d1a42"/></g>
+    <g class="layer" data-depth="30"><path d="M0 900V836C200 806 480 826 700 856C900 884 1200 846 1600 856V900Z" fill="#141233"/>
+      <path d="M60 842l6-28 4 28M110 836l8-34 2 34M1460 850l5-26 5 26M1520 848l7-30 3 30" stroke="#141233" stroke-width="5" fill="none" stroke-linecap="round"/></g>
   </svg>
   <canvas id="flies" aria-hidden="true"></canvas>
 
@@ -521,7 +499,7 @@ footer .hand{font-size:22px;color:var(--lamp)}
       <span class="eyebrow">Hackathons</span>
       <h2 id="hack-h">The route <em>so far</em></h2>
       <p>I've been entering hackathons for about a year. Each one is a deadline to ship something real.</p>
-      <p class="note">scroll to light the lanterns</p>
+      <p class="note">scroll to follow the trail</p>
     </div>
     <div class="route" id="route">
       <svg class="path" aria-hidden="true"><path id="routeBase" stroke="rgba(255,255,255,.14)" stroke-width="3" stroke-dasharray="2 10"/><path id="routeLit" stroke="#ffd27a" stroke-width="3.5"/></svg>
@@ -578,7 +556,7 @@ footer .hand{font-size:22px;color:var(--lamp)}
 <section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <div class="signal" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="core"></span></div>
-    <h2 id="contact-h">Send a <em>signal</em></h2>
+    <h2 id="contact-h" aria-label="Say hello">Say <em id="hello" aria-hidden="true">hello</em></h2>
     <p class="sub">I'm open to internships, hackathon teams and open source work. Call or message me, or find me on LinkedIn and GitHub.</p>
     <div class="phone">
       <a href="tel:+919680520734" aria-label="Call +91 96805 20734">
@@ -634,21 +612,62 @@ footer .hand{font-size:22px;color:var(--lamp)}
   let W, H, dpr, flies = [], mouse = {x:-999, y:-999};
   const size = () => { dpr = Math.min(devicePixelRatio||1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); };
   size(); addEventListener('resize', size);
-  const N = innerWidth < 700 ? 22 : 42;
-  for (let i = 0; i < N; i++) flies.push({x:Math.random()*W, y:H*.35+Math.random()*H*.65, vx:0, vy:0, t:Math.random()*6.28, s:Math.random()*1.6+1.2});
+  const N = innerWidth < 700 ? 16 : 30;
+  for (let i = 0; i < N; i++) flies.push({x:Math.random()*W, y:H*.6+Math.random()*H*.4, vx:0, vy:0, t:Math.random()*6.28, s:Math.random()*1.6+1.2});
   hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
   hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
   hero.addEventListener('click', e => { if (e.target.closest('a,button')) return; const r = cv.getBoundingClientRect();
     flies.forEach(f => { const dx = f.x-(e.clientX-r.left), dy = f.y-(e.clientY-r.top), d = Math.hypot(dx,dy)||1; if (d < 260) { f.vx += dx/d*4; f.vy += dy/d*4; } }); });
+  /* greetings in the languages my projects work in, drifting like stars */
+  const GREET = ['नमस्ते','Halo','Sugeng enjing','Sampurasun','Om Swastyastu','Horas','ನಮಸ್ಕಾರ','Hello','नमस्कार','Selamat sore'];
+  const words = GREET.map((w,i) => ({w, x:0, y:0, fx:Math.random(), fy:Math.random(), t:Math.random()*6.28, sp:.0004+Math.random()*.0005, a:0}));
+  const placeWords = () => { const narrow = W < 880; words.forEach(o => { o.x = (narrow ? .06 + o.fx*.88 : .5 + o.fx*.46)*W; o.y = (narrow ? .1 + o.fy*.2 : .14 + o.fy*.5)*H; }); };
+  placeWords(); addEventListener('resize', placeWords);
+  const drawWords = (still) => {
+    ctx.font = `500 ${W < 700 ? 15 : 19}px "DM Sans", system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const o of words) {
+      if (!still) { o.t += .006; o.x += Math.cos(o.t)*.12; o.y += Math.sin(o.t*.8)*.08; }
+      const d = Math.hypot(mouse.x - o.x, mouse.y - o.y);
+      const target = d < 200 ? .95 : (W < 880 ? .22 : .32);
+      o.a += (target - o.a)*(still ? 1 : .06);
+    }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < words.length; i++) for (let j = i+1; j < words.length; j++) {
+      const A = words[i], B = words[j], d = Math.hypot(A.x-B.x, A.y-B.y);
+      const near = Math.min(Math.hypot(mouse.x-A.x, mouse.y-A.y), Math.hypot(mouse.x-B.x, mouse.y-B.y));
+      if (d < 240 && near < 260) { ctx.strokeStyle = `rgba(255,210,122,${(1-d/240)*.45})`; ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke(); }
+    }
+    for (const o of words) { ctx.fillStyle = `rgba(255,240,215,${o.a})`; ctx.fillText(o.w, o.x, o.y); }
+  };
+
+  /* voice ribbon: louder where the cursor is */
+  const vlines = [...document.querySelectorAll('.voice-line')]; let vt = 0, vx = 1120, vamp = 0;
+  const drawVoice = (still) => {
+    if (!still) vt += .045;
+    const scale = Math.max(W/1600, H/900), off = (1600 - W/scale)/2;
+    const tx = mouse.x > -900 ? off + mouse.x/scale : 1120, tamp = mouse.x > -900 ? 1 : .55;
+    vx += (tx - vx)*.08; vamp += (tamp - vamp)*.05;
+    vlines.forEach((ln, k) => {
+      let d = '';
+      for (let x = 0; x <= 1600; x += 16) {
+        const env = Math.exp(-((x - vx)**2)/(2*230*230));
+        const y = 560 + env*vamp*(46 - k*10)*Math.sin(x*.035 + vt*(1.4 + k*.5) + k)*Math.sin(x*.011 - vt*.7) + Math.sin(x*.006 + vt*.3)*4;
+        d += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1);
+      }
+      ln.setAttribute('d', d);
+    });
+  };
+
   const draw = (still) => {
     ctx.clearRect(0,0,W,H);
+    drawWords(still); drawVoice(still);
     for (const f of flies) {
       if (!still) {
         f.t += .02; f.vx += Math.cos(f.t*1.3)*.03; f.vy += Math.sin(f.t)*.03;
         const dx = mouse.x - f.x, dy = mouse.y - f.y, d = Math.hypot(dx,dy);
         if (d < 220 && d > 30) { f.vx += dx/d*.06; f.vy += dy/d*.06; }
         f.vx *= .96; f.vy *= .96; f.x += f.vx; f.y += f.vy;
-        if (f.x < -10) f.x = W+10; if (f.x > W+10) f.x = -10; if (f.y < H*.2) f.vy += .05; if (f.y > H+10) f.y = H*.4;
+        if (f.x < -10) f.x = W+10; if (f.x > W+10) f.x = -10; if (f.y < H*.45) f.vy += .05; if (f.y > H+10) f.y = H*.6;
       }
       const a = .45 + .55*Math.abs(Math.sin(f.t*1.7));
       const g = ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.s*7);
@@ -692,6 +711,10 @@ footer .hand{font-size:22px;color:var(--lamp)}
   };
   addEventListener('scroll', update, {passive:true}); addEventListener('resize', buildPath);
   addEventListener('load', buildPath); buildPath();
+
+  /* hello in a few languages */
+  const hello = document.getElementById('hello'); const HELLO = ['hello','नमस्ते','halo','ನಮಸ್ಕಾರ','horas'];
+  if (!reduce) { let hi = 0; setInterval(() => { hi = (hi+1) % HELLO.length; hello.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-8px)'}],{duration:220}).onfinish = () => { hello.textContent = HELLO[hi]; hello.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260}); }; }, 2400); }
 
   /* copy phone */
   const cb = document.getElementById('copy');
