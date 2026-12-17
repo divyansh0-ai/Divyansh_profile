@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Divyansh Choubey · builds games and AI tools</title>
-<meta name="claude:search" content="A hand-illustrated personal portfolio for a computer science student who builds games and AI tools. It opens on an animated painted dusk coastline with a lighthouse beam sweeping the sea, drifting clouds, fireflies that follow the cursor and an illustrated portrait of the student. Projects appear as storyboard scenes with handwritten notes, hackathons as a lantern path that draws itself as you scroll, then a letter-style about section and a night-sky contact section with a phone number and profile links. It reads like a creative developer portfolio or personal homepage.">
+<meta name="claude:search" content="An illustrated personal portfolio for a computer science student who builds games and AI tools. It opens on an animated painted dusk coastline with a lighthouse beam sweeping the sea, drifting clouds, fireflies that follow the cursor Projects appear as storyboard scenes with handwritten notes, hackathons as a lantern path that draws itself as you scroll, then a letter-style about section and a night-sky contact section with a phone number and profile links. It reads like a creative developer portfolio or personal homepage.">
 <meta name="description" content="Divyansh Choubey builds games and AI tools: Lightkeeper on Reddit, AshaVaani for ASHA health workers, RADAR, CreditCatch and more. B.Tech CSE (AI & ML) student in Bengaluru.">
 <meta property="og:title" content="Divyansh Choubey">
 <meta property="og:description" content="I build games and AI tools, and I ship them at hackathons.">
@@ -56,10 +56,11 @@ img{display:block;max-width:100%;height:auto}
 .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .scene .layer{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 #flies{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:max(680px,100svh);padding-top:96px;padding-bottom:120px}
-@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:92px;padding-bottom:150px;gap:8px}.hero .me{order:-1;max-width:300px;justify-self:center}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:max(680px,100svh);padding-top:96px;padding-bottom:120px}
+@media(max-width:880px){.hero .wrap{padding-top:92px;padding-bottom:150px}}
+.hero .wrap > div{max-width:720px}
 .hello{font-family:var(--hand);font-size:clamp(26px,3vw,34px);color:var(--lamp);margin:0 0 6px;transform:rotate(-2deg);transform-origin:left}
-.hero h1{font-size:clamp(50px,8.4vw,112px);font-weight:700;letter-spacing:-.035em;text-shadow:0 6px 40px rgba(20,10,50,.45)}
+.hero h1{font-size:clamp(54px,10vw,136px);font-weight:700;letter-spacing:-.035em;text-shadow:0 6px 40px rgba(20,10,50,.45)}
 .hero h1 .ital{font-style:italic;font-weight:500;color:var(--peach)}
 .lede{font-size:clamp(18px,1.9vw,22px);line-height:1.5;margin:22px 0 0;max-width:31em;color:#f3e7f2;text-shadow:0 2px 18px rgba(20,10,50,.6)}
 .lede b{color:#fff;font-weight:700}
@@ -73,16 +74,6 @@ img{display:block;max-width:100%;height:auto}
 .btn.glass{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
 .btn.glass:hover{background:rgba(255,255,255,.18)}
 .btn svg{width:19px;height:19px;flex:none}
-/* portrait frame */
-.me{position:relative;margin:0;justify-self:end;width:100%;max-width:430px;transform:rotate(2.2deg)}
-.me .frame{position:relative;border-radius:200px 200px 26px 26px;overflow:hidden;background:linear-gradient(180deg,#f7a98f 0%,#f3c08e 38%,#9fc4e6 39%,#5d84b8 100%);border:10px solid #f6efe2;box-shadow:0 30px 80px rgba(10,6,40,.55),0 0 0 2px rgba(40,20,40,.35);aspect-ratio:4/5}
-.me .frame::before{content:"";position:absolute;left:50%;top:22%;width:46%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,#fff1c9 0 40%,rgba(255,241,201,0) 72%)}
-.me .frame::after{content:"";position:absolute;inset:auto 0 0 0;height:28%;background:linear-gradient(transparent,rgba(27,26,69,.35))}
-.me .frame img{position:absolute;left:50%;bottom:0;width:118%;max-width:none;translate:-50% 6%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.me .tape{position:absolute;width:96px;height:30px;background:rgba(255,236,190,.78);top:-12px;left:50%;translate:-50% 0;rotate:-4deg;box-shadow:0 2px 6px rgba(0,0,0,.18);z-index:2;clip-path:polygon(3% 0,97% 6%,100% 50%,96% 100%,2% 94%,0 50%)}
-.me figcaption{position:absolute;left:-74px;bottom:46px;font-family:var(--hand);font-size:27px;color:var(--lamp);transform:rotate(-8deg);display:flex;align-items:center;gap:4px;line-height:1}
-.me figcaption svg{width:60px;height:40px}
-@media(max-width:880px){.me figcaption{left:auto;right:-8px;bottom:-30px}.me figcaption svg{display:none}}
 .scroll{position:absolute;left:50%;bottom:28px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--hand);font-size:22px;color:#f6efe2;text-decoration:none;z-index:2;min-height:44px}
 .scroll svg{width:22px;height:30px;animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
@@ -357,12 +348,6 @@ footer .hand{font-size:22px;color:var(--lamp)}
         <a class="btn glass" href="#contact">Get in touch</a>
       </div>
     </div>
-    <figure class="me">
-      <span class="tape" aria-hidden="true"></span>
-      <div class="frame" id="frame"><img src="img/portrait.svg" alt="Illustrated portrait of Divyansh: round glasses, side-swept dark hair, a light beard and a dark collared shirt" width="640" height="800"></div>
-      <figcaption aria-hidden="true">that's me
-        <svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 30C18 34 36 28 48 14"/><path d="M38 12l11 1-2 11"/></svg></figcaption>
-    </figure>
   </div>
   <a class="scroll" href="#work"><span>scroll</span>
     <svg viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M11 3v22M4 18l7 8 7-8"/></svg></a>
@@ -594,7 +579,7 @@ footer .hand{font-size:22px;color:var(--lamp)}
 <footer>
   <div class="wrap">
     <span>© 2026 Divyansh Choubey</span>
-    <span class="hand">hand-drawn, hand-coded, no frameworks</span>
+    <span class="hand">hand-coded, no frameworks</span>
   </div>
 </footer>
 
@@ -618,11 +603,9 @@ footer .hand{font-size:22px;color:var(--lamp)}
 
   /* parallax on pointer */
   const hero = document.querySelector('.hero'); const layers = [...document.querySelectorAll('.scene .layer')];
-  const portrait = document.querySelector('#frame img');
   if (!reduce) hero.addEventListener('pointermove', e => {
     const r = hero.getBoundingClientRect(); const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
     layers.forEach(l => { const d = +l.dataset.depth; l.style.transform = `translate(${-x*d}px,${-y*d*.5}px)`; });
-    portrait.style.transform = `translate(${x*10}px,${y*6}px)`;
   });
 
   /* fireflies */
