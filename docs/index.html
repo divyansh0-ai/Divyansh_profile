@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divyansh Choubey</title>
+<meta name="claude:search" content="A personal portfolio website for a computer science student who builds AI tools and games. It opens on a bold blue band with a game screenshot, then shows featured projects with pictures, a grid of more projects, a list of hackathon builds, open source work, skills and contact links. It reads like a developer portfolio or personal homepage.">
+<meta name="description" content="Divyansh Choubey builds AI tools and games: Lightkeeper on Reddit, AshaVaani for ASHA health workers, CreditCatch, RADAR and more. B.Tech CSE (AI & ML) student in Bengaluru.">
+<meta property="og:title" content="Divyansh Choubey">
+<meta property="og:description" content="I build AI tools and games that people can actually use.">
+<meta property="og:image" content="img/lightkeeper.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232236e0'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='white'%3EDC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c0f1f);--ink:light-dark(#0f1424,#eef0fa);--soft:light-dark(#4a5068,#aeb3cc);
+--panel:light-dark(#f3f4fb,#151a33);--line:light-dark(#e1e3ef,#262c4d);
+--blue:light-dark(#2236e0,#1a28b0);--blue-ink:#ffffff;--coral:light-dark(#ff5a3c,#ff7357);--deep:light-dark(#121a6b,#080b1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.08;margin:0;font-weight:700}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--blue);color:var(--blue-ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Sora,sans-serif;font-weight:700;font-size:17px}
+.brand span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#fff;color:#2236e0;font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:8px;white-space:nowrap;opacity:.9}
+nav a:hover{background:rgba(255,255,255,.14);opacity:1}
+@media(max-width:720px){nav a.hide-sm{display:none}}
+
+/* hero */
+.hero{background:var(--blue);color:var(--blue-ink);padding:clamp(28px,6vw,72px) 0 clamp(40px,7vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hello{font-size:17px;font-weight:500;opacity:.85;margin:0 0 12px}
+.hero h1{font-size:clamp(40px,6.4vw,64px);letter-spacing:-.02em}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;margin:20px 0 0;max-width:34em}
+.meta{margin:16px 0 0;opacity:.85;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--coral);color:#fff}
+.btn.ghost{border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn svg{width:18px;height:18px}
+.shot{margin:0;position:relative}
+.shot img{border-radius:18px;box-shadow:0 24px 60px rgba(5,10,60,.45);width:100%;aspect-ratio:3/2;object-fit:cover}
+.shot figcaption{margin-top:12px;font-size:15px;opacity:.85}
+.shot .tag{position:absolute;top:14px;left:14px;background:#fff;color:#121a6b;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+
+/* sections */
+section.band{padding:clamp(56px,8vw,96px) 0}
+section.alt{background:var(--panel)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:clamp(28px,4vw,44px)}
+.head h2{font-size:clamp(32px,4.2vw,48px);letter-spacing:-.015em}
+.head p{margin:0;color:var(--soft);max-width:36em;font-size:17px}
+
+/* featured */
+.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(20px,3vw,32px);border-radius:22px;background:var(--panel);margin-bottom:24px}
+section.alt .feature{background:var(--bg)}
+.feature.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.feature.flip .pic{order:2}
+@media(max-width:860px){.feature,.feature.flip{grid-template-columns:minmax(0,1fr)}.feature.flip .pic{order:0}}
+.pic img{border-radius:14px;width:100%}
+.pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.kicker{color:var(--coral);font-weight:600;font-size:15px;margin:0 0 8px}
+.feature h3{font-size:clamp(26px,3vw,34px)}
+.feature p{margin:12px 0 0;color:var(--soft)}
+.feature ul{margin:16px 0 0;padding-left:20px}
+.feature li{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.chips li{margin:0;font-size:14px;font-weight:500;padding:5px 11px;border-radius:999px;background:light-dark(#e6e9ff,#1f2a7a);color:light-dark(#1b2aa8,#dfe3ff)}
+.links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:20px}
+.links a{font-weight:600;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+:root:not([data-theme=light]) .links a{color:light-dark(#2236e0,#9aa6ff)}
+.links a:hover{text-decoration:underline}
+
+/* voice card */
+.voice{background:var(--deep);color:#eef0fa;border-radius:16px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.bubble{padding:14px 16px;border-radius:14px;font-size:16px;line-height:1.5;max-width:92%}
+.bubble small{display:block;font-size:13px;opacity:.7;margin-bottom:4px;font-weight:600}
+.bubble.me{background:#2236e0;justify-self:start}
+.bubble.app{background:#1c2140;justify-self:end;border:1px solid #2e3566}
+.flag{display:inline-block;background:var(--coral);color:#fff;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;margin-top:6px}
+
+/* grid of cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .15s,border-color .15s}
+section:not(.alt) .card{background:var(--panel)}
+.card:hover{transform:translateY(-3px);border-color:var(--blue)}
+.card h3{font-size:21px}
+.card .kicker{font-size:14px}
+.card p{color:var(--soft);margin:10px 0 0;flex:1}
+.card .chips{margin-top:14px}
+.card .links{margin-top:10px}
+
+/* hackathon rows */
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1.2fr) minmax(0,1fr);gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .when{color:var(--soft);font-size:15px}
+.row .ev{font-weight:600}
+.row .what a{font-weight:600;color:inherit}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* two col */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--bg);border-radius:18px;padding:clamp(20px,3vw,30px);border:1px solid var(--line)}
+.box h3{font-size:22px;margin-bottom:6px}
+.box p{color:var(--soft);margin:8px 0 0}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item b{display:block}
+.item span{color:var(--soft);font-size:15px}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.skills div{background:var(--panel);border-radius:16px;padding:20px}
+.skills h3{font-size:18px;margin-bottom:10px}
+
+/* contact */
+.contact{background:var(--blue);color:#fff;text-align:center}
+.contact h2{font-size:clamp(34px,5vw,56px);letter-spacing:-.02em}
+.contact p{max-width:34em;margin:16px auto 0;opacity:.9;font-size:18px}
+.contact .btns{justify-content:center}
+footer{background:var(--deep);color:#c9cde6;font-size:14px;padding:22px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><span>DC</span>Divyansh Choubey</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#hackathons" class="hide-sm">Hackathons</a>
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="hello">Hi, I'm</p>
+      <h1>Divyansh Choubey</h1>
+      <p class="lede">I build AI tools and games that people can actually use, from a voice register for ASHA health workers to a daily puzzle that runs inside Reddit.</p>
+      <p class="meta">B.Tech CSE (AI &amp; ML) student at Polaris School of Technology, Bengaluru</p>
+      <div class="btns">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn ghost" href="https://github.com/divyansh0-ai" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/divyansh-9321b7371/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <figure class="shot">
+      <img src="img/lightkeeper.jpg" width="1200" height="800" alt="Lightkeeper: a lighthouse beam bent by mirrors across a night sea onto a galleon and an ocean liner, with pirate ships left in the dark">
+      <span class="tag">Built by me</span>
+      <figcaption>Lightkeeper, my daily light-bending puzzle that runs inside a Reddit post</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Things I've built</h2>
+      <p>Most of these started at a hackathon and kept going. Every one is my own code on GitHub.</p>
+    </div>
+
+    <article class="feature">
+      <div class="pic">
+        <img src="img/lk-storm.jpg" width="1200" height="800" alt="A Lightkeeper coast during a thunderstorm, with rain over the sea">
+        <div class="pics">
+          <img src="img/lk-editor.jpg" width="1200" height="800" alt="The Lightkeeper level editor showing a pirate coast and its solution, par 6">
+          <img src="img/lightkeeper.jpg" width="1200" height="800" alt="A solved Lightkeeper coast at sunset">
+        </div>
+      </div>
+      <div>
+        <p class="kicker">Game · Reddit's Game of the Day Hackathon, Dec 2026</p>
+        <h3>Lightkeeper</h3>
+        <p>You keep a lighthouse on a foggy coast. Place mirrors on the water to bounce your beam onto every stranded ship, and keep it off the pirates. A new coast arrives every night.</p>
+        <ul>
+          <li>A solver works out par for every coast, and checks the ones players build</li>
+          <li>3D night sea with a sky that follows your clock, plus storms and rain</li>
+          <li>Level editor: each player-made coast becomes its own Reddit post</li>
+        </ul>
+        <ul class="chips"><li>TypeScript</li><li>Devvit Web</li><li>Three.js</li><li>Puzzle solver</li></ul>
+        <div class="links">
+          <a href="https://www.reddit.com/r/LightkeeperGame" target="_blank" rel="noopener">Play on Reddit ↗</a>
+          <a href="https://github.com/divyansh0-ai/games" target="_blank" rel="noopener">Source code ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature flip">
+      <div class="pic">
+        <div class="voice" aria-label="Example conversation with AshaVaani">
+          <div class="bubble me"><small>ASHA worker says</small>"Sunita Devi, saat mahine pregnant, BP 150 by 100, Hb 6 point 8, iron ki goli di"</div>
+          <div class="bubble app"><small>AshaVaani reads back</small>बीपी ज़्यादा है, आज ही पीएचसी भेजें… अगली विज़िट: कल<br><span class="flag">Danger sign: high BP in pregnancy</span></div>
+          <div class="bubble me"><small>She corrects by voice</small>"agli visit 15 tarikh"</div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker">Healthcare · Scaler × Wispr Flow "India Runs on Voice" hackathon · solo</p>
+        <h3>AshaVaani · आशा वाणी</h3>
+        <p>A voice-first visit register for ASHA health workers. She speaks the home visit in Hindi, Hinglish or English, and AshaVaani fills in a structured record, asks out loud for anything missing, flags danger signs and sets the next visit date.</p>
+        <ul>
+          <li>Visit schedules follow the routine ASHA guidelines for pregnancy and newborn care</li>
+          <li>Flags danger signs such as high BP in pregnancy, severe anaemia or a newborn who isn't feeding</li>
+          <li>Runs with no API keys; 35 tests cover the language parser, care rules and API</li>
+        </ul>
+        <ul class="chips"><li>JavaScript</li><li>Node.js</li><li>Web Speech</li><li>Docker</li></ul>
+        <div class="links">
+          <a href="https://github.com/divyansh0-ai/ashavaani" target="_blank" rel="noopener">Source code ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="pic">
+        <img src="img/radar.jpg" width="1024" height="550" alt="RADAR dashboard showing hackathon cards with images, prizes and deadlines">
+      </div>
+      <div>
+        <p class="kicker">Data · WeMakeDevs "Into the Scrape-Verse" hackathon</p>
+        <h3>RADAR</h3>
+        <p>Hackathons get announced on many sites that don't talk to each other. RADAR pulls them from five platforms in parallel with Bright Data scrapers and shows them in one dashboard with prizes, deadlines and sign-up links.</p>
+        <ul class="chips"><li>Python</li><li>Bright Data</li><li>Vanilla JS</li><li>Vercel</li></ul>
+        <div class="links">
+          <a href="https://radar-hackathon-three.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+          <a href="https://github.com/divyansh0-ai/Radar" target="_blank" rel="noopener">Source code ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="head" style="margin-top:clamp(40px,6vw,64px)">
+      <h2 style="font-size:clamp(26px,3vw,34px)">More projects</h2>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <p class="kicker">AI agent · TrueFoundry × Polaris "Agents That Act"</p>
+        <h3>CreditCatch</h3>
+        <p>Does a small Indian business's monthly GST purchase reconciliation: matches invoices against GSTR-2B, shows the tax credit at risk and drafts vendor emails that only go out after a person approves them.</p>
+        <ul class="chips"><li>Python</li><li>MCP</li><li>Agents</li></ul>
+        <div class="links"><a href="https://github.com/divyansh0-ai/creditcatch" target="_blank" rel="noopener">Source ↗</a></div>
+      </article>
+      <article class="card">
+        <p class="kicker">AI workspace</p>
+        <h3>Actra</h3>
+        <p>Tell it the goal and an AI agent does the work through real WebMCP tools that change the app, with every action logged. Nine tools, no backend, all in the browser tab.</p>
+        <ul class="chips"><li>React</li><li>Vite</li><li>WebMCP</li></ul>
+        <div class="links"><a href="https://actra-nine.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/divyansh0-ai/Actra" target="_blank" rel="noopener">Source ↗</a></div>
+      </article>
+      <article class="card">
+        <p class="kicker">Creative coding</p>
+        <h3>Harmonic Canvas</h3>
+        <p>A web instrument: drag across the canvas to play scale-aware notes while pitch-reactive particles bloom and drift. Polyphonic synth, presets and recording built on the Web Audio API.</p>
+        <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Web Audio</li></ul>
+        <div class="links"><a href="https://github.com/divyansh0-ai/harmonic-canvas" target="_blank" rel="noopener">Source ↗</a></div>
+      </article>
+      <article class="card">
+        <p class="kicker">AI agent · All Things Agentic Hackathon</p>
+        <h3>Flow</h3>
+        <p>A human-in-the-loop agent that maintains a code repository, built with Google's Agent Development Kit and Gemini, with state in Firestore and deployed on Cloud Run.</p>
+        <ul class="chips"><li>Python</li><li>Google ADK</li><li>Cloud Run</li></ul>
+        <div class="links"><a href="https://github.com/divyansh0-ai/Flow" target="_blank" rel="noopener">Source ↗</a></div>
+      </article>
+      <article class="card">
+        <p class="kicker">Crisis response · Google Solution Challenge 2026</p>
+        <h3>ReliefOS</h3>
+        <p>Helps NGOs turn messy field reports into action: Gemini parses unstructured messages, places them on a map and matches each need with the nearest suitable volunteer.</p>
+        <ul class="chips"><li>React</li><li>Streamlit</li><li>Gemini</li></ul>
+        <div class="links"><a href="https://github.com/divyansh0-ai/ReliefOS" target="_blank" rel="noopener">Source ↗</a></div>
+      </article>
+      <article class="card">
+        <p class="kicker">Humans + AI agents</p>
+        <h3>Handoff</h3>
+        <p>A project board where people and AI agents share one task list. Risky agent actions, like deleting or deploying, wait in an approval queue for a person to decide.</p>
+        <ul class="chips"><li>Next.js</li><li>Supabase</li><li>Agents</li></ul>
+        <div class="links"><a href="https://github.com/divyansh0-ai/Sathi" target="_blank" rel="noopener">Source ↗</a></div>
+      </article>
+      <article class="card">
+        <p class="kicker">Edge AI · iQOO Hackathon 2026, Bengaluru · in progress</p>
+        <h3>VocalBuddy</h3>
+        <p>An offline viva and interview coach for Android that listens, asks follow-up questions and gives feedback, running speech-to-text and a small LLM on the phone itself.</p>
+        <ul class="chips"><li>Flutter</li><li>whisper.cpp</li><li>llama.cpp</li></ul>
+        <div class="links"><a href="https://github.com/divyansh0-ai/VocalBuddy" target="_blank" rel="noopener">Source ↗</a></div>
+      </article>
+      <article class="card">
+        <p class="kicker">Machine learning</p>
+        <h3>Retail Insights Dashboard</h3>
+        <p>Drop in a shop's sales history and get revenue trends, RFM-based customer segments from K-Means clustering, and product recommendations from item similarity.</p>
+        <ul class="chips"><li>FastAPI</li><li>scikit-learn</li><li>Pandas</li></ul>
+        <div class="links"><a href="https://github.com/divyansh0-ai/retail_insights_dashboard" target="_blank" rel="noopener">Source ↗</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="hackathons">
+  <div class="wrap">
+    <div class="head">
+      <h2>Hackathon builds</h2>
+      <p>I've been entering hackathons for about a year. Each one is a deadline to ship something real.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><span class="when">Dec 2026</span><span class="ev">Reddit's Game of the Day Hackathon</span><span class="what"><a href="https://github.com/divyansh0-ai/games" target="_blank" rel="noopener">Lightkeeper</a></span></div>
+      <div class="row"><span class="when">Dec 2026</span><span class="ev">Deck the Pixels (Devpost)</span><span class="what">Ho Ho Hello World: A Knitted AI Christmas</span></div>
+      <div class="row"><span class="when">Nov 2026</span><span class="ev">Scaler × Wispr Flow, "India Runs on Voice"</span><span class="what"><a href="https://github.com/divyansh0-ai/ashavaani" target="_blank" rel="noopener">AshaVaani</a></span></div>
+      <div class="row"><span class="when">Sep 2026</span><span class="ev">TrueFoundry × Polaris, "Agents That Act"</span><span class="what"><a href="https://github.com/divyansh0-ai/creditcatch" target="_blank" rel="noopener">CreditCatch</a></span></div>
+      <div class="row"><span class="when">Sep 2026</span><span class="ev">All Things Agentic Hackathon</span><span class="what"><a href="https://github.com/divyansh0-ai/Flow" target="_blank" rel="noopener">Flow</a></span></div>
+      <div class="row"><span class="when">Aug 2026</span><span class="ev">iQOO Hackathon 2026, Bengaluru</span><span class="what"><a href="https://github.com/divyansh0-ai/VocalBuddy" target="_blank" rel="noopener">VocalBuddy</a></span></div>
+      <div class="row"><span class="when">Aug 2026</span><span class="ev">WeMakeDevs, "Into the Scrape-Verse"</span><span class="what"><a href="https://github.com/divyansh0-ai/Radar" target="_blank" rel="noopener">RADAR</a></span></div>
+      <div class="row"><span class="when">Apr 2026</span><span class="ev">Google Solution Challenge 2026</span><span class="what"><a href="https://github.com/divyansh0-ai/ReliefOS" target="_blank" rel="noopener">ReliefOS</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="head">
+      <h2>About me</h2>
+      <p>I like taking an idea from a blank page to something deployed, and I care most about tools for people that tech usually skips.</p>
+    </div>
+    <div class="two">
+      <div class="box">
+        <h3>Education and work</h3>
+        <div class="item"><b>Polaris School of Technology, Bengaluru</b><span>Integrated B.Tech CSE (AI &amp; ML) with Medhavi Skills University · 2025 to 2029</span></div>
+        <div class="item"><b>On-the-job training, Futuretalks Services</b><span>Industry training as part of my degree · since Sep 2026</span></div>
+      </div>
+      <div class="box">
+        <h3>Open source</h3>
+        <div class="item"><b>ESP-Website, Learning Unlimited</b><span>Worked on form validation and legacy UI issues (<a href="https://github.com/learning-unlimited/ESP-Website/issues/2841" target="_blank" rel="noopener">#2841</a>, <a href="https://github.com/learning-unlimited/ESP-Website/issues/1087" target="_blank" rel="noopener">#1087</a>) and wrote a GSoC 2026 proposal to move its theming to Bootstrap 5</span></div>
+        <div class="item"><b>Liquid Galaxy</b><span>Completed the GSoC 2026 starter task: three synced virtual machines running Google Earth, driven from a phone controller</span></div>
+      </div>
+    </div>
+
+    <div class="head" style="margin-top:clamp(40px,6vw,64px)"><h2 style="font-size:clamp(26px,3vw,34px)">What I work with</h2></div>
+    <div class="skills">
+      <div><h3>Languages</h3><ul class="chips"><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>Dart</li><li>SQL</li></ul></div>
+      <div><h3>AI and data</h3><ul class="chips"><li>LLM agents</li><li>Gemini</li><li>Google ADK</li><li>MCP</li><li>scikit-learn</li><li>Pandas</li></ul></div>
+      <div><h3>Web and apps</h3><ul class="chips"><li>React</li><li>Next.js</li><li>Node.js</li><li>FastAPI</li><li>Flask</li><li>Flutter</li></ul></div>
+      <div><h3>Shipping</h3><ul class="chips"><li>Git</li><li>Docker</li><li>Vercel</li><li>Render</li><li>Cloud Run</li><li>Firebase</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build something together</h2>
+    <p>I'm open to internships, hackathon teams and open source work. The quickest way to reach me is on LinkedIn or GitHub.</p>
+    <div class="btns">
+      <a class="btn solid" href="https://www.linkedin.com/in/divyansh-9321b7371/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/divyansh0-ai" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://leetcode.com/u/divyansh0-ai/" target="_blank" rel="noopener">LeetCode</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Divyansh Choubey</span><span>Built with plain HTML and CSS, hosted on GitHub Pages</span></div>
+</footer>
+</body>
+</html>
